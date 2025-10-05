@@ -4,10 +4,6 @@
 
 #content_wrapper {
   @include mixins.padding(3em, 0);
-
-  h1 {
-    font-size: 40pt;
-  }
 }
 
 .file-list {

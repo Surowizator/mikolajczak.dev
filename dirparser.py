@@ -27,7 +27,7 @@ def get_content(name, files, desc=None):
     lines = [
             '---',
             '---',
-            '<h1><a href="{{ \''+name+'\' | relative_url }}">'+name+'</a></h1>',
+            f'<h2>{name}</h2>',
             f'<p>{desc}</p>' if desc is not None else '',
             '<ul class="file-list">',
     ]
