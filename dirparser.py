@@ -5,9 +5,6 @@ import argparse
 from pathlib import Path
 import re
 
-def add_space_before_number(s):
-    return re.sub(r'(?<=\D)(\d+)$', r' \1', s)
-
 def get_element(link, name, dir, abs=False, desc=None):
     lines = [
             '<a href="{{ \''+link+'\' | relative_url }}">' if abs else f'<a href="{link}">',
@@ -40,6 +37,9 @@ def get_content(name, files, desc=None):
 
     return '\n'.join(lines)
 
+def transform_name(name):
+    return ' '.join([re.sub(r'(?<=\D)(\d+)$', r' \1', y.capitalize()) for y in name.replace('_', '-').split('-')])
+
 def handle_directory(dir, dest, name, config, desc=None):
     Path.mkdir(dest, exist_ok=True)
 
@@ -61,7 +61,7 @@ def handle_directory(dir, dest, name, config, desc=None):
             continue
         conf = config.get(x.name, {})
         files.append({
-            'name': conf.get("name", ' '.join([add_space_before_number(y.capitalize()) for y in x.stem.split("-")])),
+            'name': conf.get("name", transform_name(x.stem)),
             'dir': False,
             'src': '/'+str(x),
             'abs': True,
