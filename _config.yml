@@ -1,6 +1,8 @@
 title: Maciej Mikołajczak
 description: >-
   I'm a Theoretical Computer Science and Mathematics student from Cracow.
+baseurl: "/home/jotenkael/projects/mikolajczak.dev/_site"
+permalink: pretty
 
 defaults:
   -
@@ -8,3 +10,9 @@ defaults:
       path: ""
     values:
       layout: "default"
+
+exclude: [
+  "README.md",
+  "dirparser.py",
+  "dirparser.conf.json"
+]

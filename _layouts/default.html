@@ -10,7 +10,8 @@
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
         <meta name="description", content="{{ site.description }}" />
-		<link rel="stylesheet" href="assets/css/main.css" />
+        <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}" />
+        <script src="https://kit.fontawesome.com/6a46fb9d75.js" crossorigin="anonymous"></script>
 	</head>
 	<body class="is-preload">
 
@@ -19,14 +20,16 @@
 						<div class="inner">
 
 								<header id="header">
-                                    <a href="index.html" class="logo"><strong>Maciej Mikołajczak</strong></a>
+                                    <a href="{{ '/index.html' | relative_url }}" class="logo"><strong>Maciej Mikołajczak</strong></a>
 									<ul class="icons">
 										<li><a href="https://github.com/Surowizator" class="icon brands fa-github"><span class="label">Github</span></a></li>
 										<li><a href="https://www.linkedin.com/in/mmikolajczak1" class="icon brands fa-linkedin"><span class="label">Linkedin</span></a></li>
 									</ul>
 								</header>
 
-                                {{ content }}
+                                <main id="content_wrapper">
+                                    {{ content }}
+                                </main>
 						</div>
 					</div>
 
@@ -37,9 +40,8 @@
 										<h2>Menu</h2>
 									</header>
 									<ul>
-										<li><a href="index.html">Homepage</a></li>
-										<li><a href="generic.html">Generic</a></li>
-										<li><a href="elements.html">Elements</a></li>
+                                        <li><a href="{{ '/index.html' | relative_url }}">Homepage</a></li>
+                                        <li><a href="{{ '/notes/index.html' | relative_url }}">Notes</a></li>
 									</ul>
 								</nav>
 
@@ -51,11 +53,11 @@
 					</div>
 			</div>
 
-			<script src="assets/js/jquery.min.js"></script>
-			<script src="assets/js/browser.min.js"></script>
-			<script src="assets/js/breakpoints.min.js"></script>
-			<script src="assets/js/util.js"></script>
-			<script src="assets/js/main.js"></script>
+            <script src="{{ '/assets/js/jquery.min.js' | relative_url }}"></script>
+            <script src="{{ '/assets/js/browser.min.js' | relative_url }}"></script>
+            <script src="{{ '/assets/js/breakpoints.min.js' | relative_url }}"></script>
+            <script src="{{ '/assets/js/util.js' | relative_url }}"></script>
+            <script src="{{ '/assets/js/main.js' | relative_url }}"></script>
 	</body>
 </html>
 
