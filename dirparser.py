@@ -3,6 +3,10 @@
 import json
 import argparse
 from pathlib import Path
+import re
+
+def add_space_before_number(s):
+    return re.sub(r'(?<=\D)(\d+)$', r' \1', s)
 
 def get_element(link, name, dir, abs=False, desc=None):
     lines = [
@@ -19,7 +23,7 @@ def get_element(link, name, dir, abs=False, desc=None):
 
     return '\n'.join(lines)
 
-def get_content(name, files, config, desc=None):
+def get_content(name, files, desc=None):
     lines = [
             '---',
             '---',
@@ -30,10 +34,7 @@ def get_content(name, files, config, desc=None):
 
     lines.append(get_element('..', '../', True))
     for file in files:
-        conf = config.get(file['name'], {})
-        filename = conf.get('name', file['name'])
-        filedesc = conf.get('description', None)
-        lines.append(get_element(file['src'], filename, file['dir'], file['abs'], filedesc))
+        lines.append(get_element(file['src'], file['name'], file['dir'], file['abs'], file['desc']))
 
     lines.append('</ul>')
 
@@ -46,28 +47,32 @@ def handle_directory(dir, dest, name, config, desc=None):
     for x in sorted(dir.iterdir()):
         if not x.is_dir():
             continue
+        conf = config.get(x.name, {})
         files.append({
-                'name': x.name,
+                'name': conf.get("name", x.name),
                 'dir': True,
                 'src': x.name,
-                'abs': False
+                'abs': False,
+                'desc': conf.get("description", None)
         })
 
     for x in sorted(dir.iterdir()):
         if x.is_dir():
             continue
+        conf = config.get(x.name, {})
         files.append({
-            'name': x.name,
+            'name': conf.get("name", ' '.join([add_space_before_number(y.capitalize()) for y in x.stem.split("-")])),
             'dir': False,
             'src': '/'+str(x),
-            'abs': True
+            'abs': True,
+            'desc': conf.get("description", None)
         })
 
-    (dest / 'index.html').write_text(get_content(name,files,config,desc))
+    (dest / 'index.html').write_text(get_content(name,files,desc))
 
     for x in dir.iterdir():
         if x.is_dir():
-            handle_directory(x, dest/x.name, name+'/'+x.name,config)
+            handle_directory(x, dest/x.name, name+'/'+x.name,config.get(x.name, {}).get("config", {}))
 
 
 parser = argparse.ArgumentParser()

@@ -1,0 +1,66 @@
+[
+    {
+        "name": "notes",
+        "path": "static/notes",
+        "description": "This is a collection of notes I took in various courses during my studies.",
+
+        "config": {
+            "IM": {
+                "description": "Institute of Mathematics, JU",
+                "config": {
+                    "1sem": {
+                        "description": "Fall 2024, incomplete"
+                    },
+                    "2sem": {
+                        "description": "Spring 2025, incomplete",
+                        "config": {
+                            "wstep-do-algebry.pdf": {
+                                "name": "Wstęp do Algebry"
+                            }
+                        }
+                    }
+                }
+            },
+
+
+            "TCS": {
+                "description": "Institute of Theoretical Computer Science, JU",
+                "config": {
+                    "2sem": {
+                        "description": "Spring 2024",
+                        "config": {
+                            "matematyka-dyskretna": {
+                                "name": "Matematyka Dyskretna",
+                                "description": "Many loosely related files, mostly exam notes"
+                            }
+                        }
+                    },
+                    "3sem": {
+                        "description": "Fall 2024",
+                        "config": {
+                            "algorytmy-struktury-danych1.pdf": {
+                                "name": "Algorytmy i Struktury Danych 1",
+                                "description": "Incomplete"
+                            },
+                            "c++.pdf": {
+                                "name": "Język Programowania C++",
+                                "description": "Incomplete"
+                            },
+                            "python.pdf": {
+                                "name": "Język Programowania Python"
+                            }
+
+                        }
+                    },
+                    "4sem": {
+                        "description": "Spring 2025"
+                    },
+                    "fakultety": {
+                        "description": "Elective courses taken in various years"
+                    }
+
+                }
+            }
+        }
+    }
+]

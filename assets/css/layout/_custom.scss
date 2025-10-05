@@ -1,0 +1,49 @@
+@use "../libs/mixins";
+@use "../libs/functions";
+@use "../libs/vendor";
+
+#content_wrapper {
+  @include mixins.padding(3em, 0);
+
+  h1 {
+    font-size: 40pt;
+  }
+}
+
+.file-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  border: 2px solid functions.palette(border);
+  border-radius: 5px;
+  @include vendor.vendor('transition', (
+  'background-color #{functions.duration(transition)} ease-in-out',
+  ));
+
+  a {
+    display: block;
+    border-bottom: 1px solid functions.palette(border);
+    padding: 1em;
+    color: inherit;
+  }
+
+  :hover {
+    background-color: functions.palette(bg-alt);
+  }
+
+  :last-child {
+    border-bottom: none;
+  }
+
+  .file-name {
+    font-weight: functions.font(weight-bold);
+  }
+
+  .file-desc {
+    color: functions.palette(fg-light);
+  }
+}
+
+
