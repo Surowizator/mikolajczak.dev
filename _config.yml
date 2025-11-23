@@ -14,5 +14,6 @@ defaults:
 exclude: [
   "README.md",
   "dirparser.py",
-  "dirparser.conf.json"
+  "dirparser.conf.json",
+  "Makefile"
 ]
