@@ -27,15 +27,16 @@
 			@include vendor.vendor('flex-grow', '0');
 			@include vendor.vendor('flex-shrink', '0');
 			display: block;
-			margin: 0 0 functions.size(element-margin) (functions.size(element-margin) * 2);
+			margin: 0 0 0 (functions.size(element-margin) * 2);
 			width: 50%;
 
 			img {
 				height: 100%;
+                max-height: 75vh;
 				-moz-object-fit: cover;
 				-webkit-object-fit: cover;
 				-ms-object-fit: cover;
-				object-fit: cover;
+				object-fit: contain;
 				-moz-object-position: center;
 				-webkit-object-position: center;
 				-ms-object-position: center;
@@ -62,10 +63,10 @@
 			.image {
 				@include vendor.vendor('flex-grow', '0');
 				@include vendor.vendor('flex-shrink', '0');
-				margin: 0 0 (functions.size(element-margin) * 2) 0;
-				height: 25em;
+				margin: 0 0 (functions.size(element-margin) * 1) 0;
+				height: 28em;
 				max-height: 50vh;
-				min-height: 18em;
+				min-height: 20em;
 				width: 100%;
 			}
 
