@@ -38,7 +38,8 @@ def get_content(name, files, desc=None):
     return '\n'.join(lines)
 
 def transform_name(name):
-    return ' '.join([re.sub(r'(?<=\D)(\d+)$', r' \1', y.capitalize()) for y in name.replace('_', '-').split('-')])
+    lowercase = ["i", "and", "z", "do"]
+    return ' '.join([re.sub(r'(?<=\D)(\d+)$', r' \1', y if y in lowercase else y.capitalize()) for y in name.replace('_', '-').split('-')])
 
 def handle_directory(dir, dest, name, config, desc=None):
     Path.mkdir(dest, exist_ok=True)
