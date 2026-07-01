@@ -3,12 +3,55 @@
 <section id="banner">
     <div class="content">
         <h1>Hello!</h1>
-        <p>I'm a <a href="https://tcs.uj.edu.pl">Theoretical Computer Science</a> and <a href="https://im.uj.edu.pl">Mathematics</a> student at the Jagiellonian University. I like graphs and other cool combinatorics.</p>
+        <p>I'm a <a href="https://tcs.uj.edu.pl">Theoretical Computer Science</a> and <a href="https://im.uj.edu.pl">Mathematics</a> student at Jagiellonian University. I'm interested in all kinds of combinatorics, most notably graph theory and combinatorial poset theory.</p>
 
-        <p><i>Contact: lastname DOT firstname AT protonmail DOT com</i></p>  
+        <p><i>Contact: lastname.firstname@protonmail.com</i></p>  
+
+        <p>
+            <h4>My studies (all at Jagiellonian University).</h4>
+
+            <ul>
+                <li>
+                    <strong>Theoretical Computer Science:</strong>
+                    <ul class="disc-ul">
+                        <li>
+                            Bachelor's degree (2023-2026)<br/>
+
+                            Undergraduate thesis <a href="/static/misc/undergraduate-thesis.pdf"><i>A Sublinear Bound on the Stack Number of Upward Planar Graphs</i></a>, advised by Piotr Micek.
+                        </li>
+                        <li>Master's degree (2026-)</li>
+                    </ul>
+                </li>
+                <li>
+                    <strong>Pure Mathematics:</strong>
+                    <ul class="disc-ul">
+                        <li>Bachelor's degree (2024-)</li>
+                    </ul>
+                </li>
+            </ul>
+        </p>
+
+        <p>
+            <h4>My research-related travels.</h4>
+
+            <ul>
+                {% assign travels = site.data.travels | sort: "start" | reverse %}
+                {% for travel in travels limit:10 %}
+                <li>
+                    {%- if travel.link -%} <a href="{{ travel.link }}"> {%- endif -%}
+                    <strong>{{ travel.name }}</strong>
+                    {%- if travel.link -%} </a> {%- endif -%},
+                    {{ travel.place }}, {{ travel.country }}, {{ travel.start | date: "%m/%Y" }}
+                </li>
+                {% endfor %}
+            </ul>
+        </p>
     </div>
     <span class="image object">
         <img src="static/images/me.jpg" alt="Picture of me" />
     </span>
 </section>
+<section class="content">
+</section>
+
 

@@ -42,4 +42,11 @@
   }
 }
 
+.black-text {
+  color: functions.palette(fg-bold);
+}
 
+.disc-ul {
+  list-style: disc;
+  margin: 0;
+}
