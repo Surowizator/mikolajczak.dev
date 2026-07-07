@@ -6,8 +6,8 @@ The original design has been modified for this project. Changes include:
 - integrating the design into the site's layout.
 
 The following files contain or are derived from the original design:
-- `_layouts/default.html`
-- the general structure of `index.html` (excluding the page content)
-- files in `assets/` (excluding the favicons)
+- `_layouts/default.html`,
+- the general structure of `index.html` (excluding the page content),
+- files in `assets/` (excluding the favicons).
 
 Unless otherwise noted, all other source code is licensed separately under the [MIT License](LICENSE).
